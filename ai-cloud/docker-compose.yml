@@ -1,0 +1,25 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: skillbridge-ollama
+    restart: unless-stopped
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_KEEP_ALIVE: 10m
+    volumes:
+      - ollama_data:/root/.ollama
+    # Keep port 11434 private. Cloudflare Tunnel reaches this service internally.
+    expose:
+      - "11434"
+    gpus: all
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: skillbridge-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - ollama
+
+volumes:
+  ollama_data:

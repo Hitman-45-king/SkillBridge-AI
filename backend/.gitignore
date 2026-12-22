@@ -1,0 +1,6 @@
+node_modules/
+.env
+.local-jwt-secret
+database/*.sqlite
+database/*.sqlite-shm
+database/*.sqlite-wal

@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: skillbridge-ai-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    plan: starter
+    disk:
+      name: skillbridge-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OLLAMA_URL
+        sync: false
+      - key: OLLAMA_MODEL
+        value: qwen2.5:7b
+      - key: OLLAMA_TIMEOUT_MS
+        value: 300000
+      - key: AI_ACCESS_CLIENT_ID
+        sync: false
+      - key: AI_ACCESS_CLIENT_SECRET
+        sync: false
+      - key: DATABASE_FILE
+        value: /var/data/skillbridge.sqlite

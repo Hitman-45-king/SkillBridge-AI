@@ -1,0 +1,11 @@
+import express from 'express';
+import verifyToken from '../middleware/authMiddleware.js';
+import { signup, login, createUserProfile, getUserProfile, updateUserProfile } from '../controllers/authController.js';
+const router = express.Router();
+router.post('/signup', signup);
+router.post('/login', login);
+router.post('/logout', (_req, res) => res.json({ success: true, message: 'Logged out locally. Clear the client token.' }));
+router.post('/profile', verifyToken, createUserProfile);
+router.get('/profile', verifyToken, getUserProfile);
+router.patch('/profile', verifyToken, updateUserProfile);
+export default router;
